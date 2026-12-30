@@ -40,7 +40,7 @@
     "nyc": "^18.0.0",
     "require-reload": "^0.2.2",
     "resnap": "^1.0.1",
-    "sinon": "^17.0.1"
+    "sinon": "^22.1.0"
   },
   "engines": {
     "node": ">=24.0.0"
