@@ -21,6 +21,8 @@ jobs:
         run: npm run lint
       - name: Run Mocha
         run: npm run test
+      - name: Run Report
+        run: npm run report
       - name: Run Coveralls
         uses: coverallsapp/github-action@v2
         env:
