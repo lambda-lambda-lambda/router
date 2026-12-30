@@ -177,7 +177,7 @@ exports.setFuncName = function(func, value) {
  */
 exports.moduleParent = function() {
   const moduleParents = Object.values(require.cache)
-    .filter((m) => m.children.includes(module));
+    .filter((m) => m.children?.includes(module));
 
   return moduleParents[0]?.parent.path;
 };
