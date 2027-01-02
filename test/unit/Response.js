@@ -253,5 +253,24 @@ describe('Response module', function() {
         });
       });
     });
+
+    describe('complete', function() {
+      it('should return true', function() {
+        const response = new Response(event.Records[0].cf.response);
+        response.status(200).send();
+
+        const result = response.complete();
+
+        expect(result).to.be.true;
+      });
+
+      it('should return false', function() {
+        const response = new Response(event.Records[0].cf.response);
+
+        const result = response.complete();
+
+        expect(result).to.be.false;
+      });
+    });
   });
 });

@@ -10,7 +10,7 @@ module.exports = {
    */
   index (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(200).send('foo:index');
+    res.status(200).send('foo/bar:index');
   },
 
   /**
@@ -18,7 +18,7 @@ module.exports = {
    */
   create (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(201).send('foo:create');
+    res.status(201).send('foo/bar:create');
   },
 
   /**
@@ -26,7 +26,7 @@ module.exports = {
    */
   update (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(204).send('foo:update');
+    res.status(204).send('foo/bar:update');;
   },
 
   /**
@@ -34,7 +34,7 @@ module.exports = {
    */
   delete (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(410).send('foo:delete');
+    res.status(410).send('foo/bar:delete');
   },
 
   /**
@@ -42,6 +42,6 @@ module.exports = {
    */
   submit (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(200).send('foo:submit');
+    res.status(200).send('foo/bar:submit');
   }
 };

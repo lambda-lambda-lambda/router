@@ -44,16 +44,6 @@ class Router {
    *   CloudFront response object (optional).
    *
    * @example
-   * exports.handler = (event, context, callback) => {
-   *   const {request, response} = event.Records[0].cf;
-   *
-   *   const router = new Router(request, response);
-   *
-   *   callback(null, router.response());
-   * };
-   *
-   *   ..
-   *
    * exports.handler = async (event) => {
    *   const {request, response} = event.Records[0].cf;
    *
@@ -73,18 +63,13 @@ class Router {
   /**
    * Return CloudFront response object.
    *
-   * @return {CloudFrontResponse|Promise<CloudFrontResponse>}
+   * @return {Promise<CloudFrontResponse>}
    */
   response() {
     loadRoutes(this);
 
-    const result = this.stack.exec(this.req, this.res);
-
-    if (isPromise(result)) {
-      return result.then(() => this.res.data());
-    }
-
-    return this.res.data();
+    return this.stack.exec(this.req, this.res)
+      .then(() => this.res.data());
   }
 
   /**
@@ -127,11 +112,9 @@ class Router {
    *
    *
    * // Run function for every request.
-   * router.use(function(req, res, next) {
+   * router.use(function(req, res) {
    *   if (req.method() === 'POST') {
    *     res.status(405).send();
-   *   } else {
-   *     next();
    *   }
    * });
    *
@@ -154,7 +137,7 @@ class Router {
 
     // General middleware.
     if (isValidFunc(arg)) {
-      if (arg.length === 3 && !arg.name) {
+      if (arg.length === 2 && !arg.name) {
         setFuncName(arg, 'middleware');
       }
 
@@ -190,19 +173,9 @@ class Router {
    */
   default(route) {
     if (isValidFunc(route)) {
-      let func = route;
+      setFuncName(route, 'fallback');
 
-      if (isAsyncFunc(route) === false) {
-
-        // Construct synchronous function.
-        func = (req, res, next) => {
-          route(req, res, next);
-        };
-      }
-
-      setFuncName(func, 'fallback');
-
-      this.use(func);
+      this.use(route);
     }
   }
 
@@ -316,8 +289,7 @@ class Router {
  */
 function loadRoutes(router) {
   const routeDir = moduleParent() + '/routes';
-
-  const files = getRoutes(routeDir);
+  const files    = getRoutes(routeDir);
 
   files.forEach(file => {
     file = path.relative(routeDir, file);

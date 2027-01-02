@@ -92,7 +92,7 @@ exports.isValidPath = function(value) {
  * @return {Boolean}
  *
  * @example
- * const result = isValidFunc((req, res, next) => {});
+ * const result = isValidFunc((req, res) => {});
  * // true
  */
 exports.isValidFunc = function(value) {

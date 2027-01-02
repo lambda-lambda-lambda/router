@@ -18,7 +18,7 @@ describe('Router module', function() {
       it('should add stack value', function() {
         const router = new Router(event.Records[0].cf.request);
 
-        router.handle('/api/foo-bar', function(req, res, next) {
+        router.handle('/api/foo-bar', function(req, res) {
           return true;
         });
 
@@ -32,7 +32,7 @@ describe('Router module', function() {
       it('should NOT add stack value', function() {
         const router = new Router(event.Records[0].cf.request);
 
-        router.handle('/api/biz-baz', function(req, res, next) {});
+        router.handle('/api/biz-baz', function(req, res) {});
 
         const stackFunc = router.stack.routes[0];
 
@@ -47,11 +47,11 @@ describe('Router module', function() {
       it('should add stack value', function() {
         const router = new Router(event.Records[0].cf.request);
 
-        router.use('/api/foo-bar', function(req, res, next) {
+        router.use('/api/foo-bar', function(req, res) {
           return true;
         });
 
-        router.use(function(req, res, next) {
+        router.use(function(req, res) {
           return true;
         });
 
@@ -71,7 +71,7 @@ describe('Router module', function() {
       it('should NOT add stack value', function() {
         const router = new Router(event.Records[0].cf.request);
 
-        router.use('/api/biz-baz', function(req, res, next) {});
+        router.use('/api/biz-baz', function(req, res) {});
         router.use(function() {});
 
         const stackFunc1 = router.stack.middleware[0];
@@ -112,32 +112,16 @@ describe('Router module', function() {
         expect(stackFunc).to.be.null;
       });
 
-      describe('sync', function() {
-        it('should add stack value', function() {
-          const router = new Router(event.Records[0].cf.request);
+      it('should add stack value', function() {
+        const router = new Router(event.Records[0].cf.request);
 
-          router.default(function(req, res, next) {});
+        router.default(function(req, res) {});
 
-          const stackFunc = router.stack.fallback;
+        const stackFunc = router.stack.fallback;
 
-          expect(stackFunc).to.be.an('function');
-          expect(stackFunc.name).to.equal('fallback');
-          expect(stackFunc()).to.be.undefined;
-        });
-      });
-
-      describe('async', function() {
-        it('should add stack value', function() {
-          const router = new Router(event.Records[0].cf.request);
-
-          router.default(async function(req, res) {});
-
-          const stackFunc = router.stack.fallback;
-
-          expect(stackFunc).to.be.an('function');
-          expect(stackFunc.name).to.equal('fallback');
-          expect(stackFunc()).to.eventually.be.undefined;
-        });
+        expect(stackFunc).to.be.an('function');
+        expect(stackFunc.name).to.equal('fallback');
+        expect(stackFunc()).to.be.undefined;
       });
     });
 
@@ -169,57 +153,32 @@ function assertRouteMethod(name, method) {
 
       const router = new Router(event.Records[0].cf.request);
 
-      router[name]('/api/biz-baz', function(req, res, next) {});
+      router[name]('/api/biz-baz', function(req, res) {});
 
       const stackFunc = router.stack.routes[0];
 
       expect(stackFunc).to.be.undefined;
     });
 
-    describe('sync', function() {
-      it('should add stack value', function() {
-        event.Records[0].cf.request.method = method;
-        event.Records[0].cf.request.uri    = uri;
+    it('should add stack value', function() {
+      event.Records[0].cf.request.method = method;
+      event.Records[0].cf.request.uri    = uri;
 
-        const router = new Router(event.Records[0].cf.request);
+      const router = new Router(event.Records[0].cf.request);
 
-        const routeFunc = function(req, res, next) {
-          return true;
-        };
+      const routeFunc = function(req, res) {
+        return true;
+      };
 
-        setFuncName(routeFunc, `route:${uri}`);
+      setFuncName(routeFunc, `route:${uri}`);
 
-        router[name]('/api/foo-bar', routeFunc);
+      router[name]('/api/foo-bar', routeFunc);
 
-        const stackFunc = router.stack.routes[0];
+      const stackFunc = router.stack.routes[0];
 
-        expect(stackFunc).to.be.an('function');
-        expect(stackFunc.name).to.equal(`route:${uri}`);
-        expect(stackFunc()).to.equal(true);
-      });
-    });
-
-    describe('async', function() {
-      it('should add stack value', function() {
-        event.Records[0].cf.request.method = method;
-        event.Records[0].cf.request.uri    = uri;
-
-        const router = new Router(event.Records[0].cf.request);
-
-        const routeFunc = async function(req, res, next) {
-          return true;
-        };
-
-        setFuncName(routeFunc, `route:${uri}`);
-
-        router[name]('/api/foo-bar', routeFunc);
-
-        const stackFunc = router.stack.routes[0];
-
-        expect(stackFunc).to.be.an('function');
-        expect(stackFunc.name).to.equal(`route:${uri}`);
-        expect(stackFunc()).to.eventually.equal(true);
-      });
+      expect(stackFunc).to.be.an('function');
+      expect(stackFunc.name).to.equal(`route:${uri}`);
+      expect(stackFunc()).to.equal(true);
     });
   });
 }

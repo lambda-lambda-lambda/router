@@ -1,19 +1,19 @@
 'use strict';
 
 // Load modules.
-const contentNegotiation = require(`${PACKAGE_ROOT}/test/e2e/async/handler/middleware/ContentNegotiation`);
+const contentNegotiation = require(`${PACKAGE_ROOT}/test/e2e/handler/middleware/ContentNegotiation`);
 
 /**
  * @export {Object}
  */
 module.exports = {
-  middleware: contentNegotiation,
+  middleware: [contentNegotiation, contentNegotiation], // test multiple values
   resource: ['get', 'put', 'patch', 'delete', 'post'],
 
   /**
    * GET /api/<path>/<resourceId>
    */
-  async get (req, res, id) {
+  get (req, res, id) {
     res.setHeader('X-Request-ID', id);
     res.setHeader('Content-Type', 'application/json');
     res.status(200).json({get: true});
@@ -22,7 +22,7 @@ module.exports = {
   /**
    * PUT /api/<path>/<resourceId>
    */
-  async put (req, res, id) {
+  put (req, res, id) {
     res.setHeader('X-Request-ID', id);
     res.setHeader('Content-Type', 'application/json');
     res.status(201).json({put: true});
@@ -31,7 +31,7 @@ module.exports = {
   /**
    * PATCH /api/<path>/<resourceId>
    */
-  async patch (req, res, id) {
+  patch (req, res, id) {
     res.setHeader('X-Request-ID', id);
     res.setHeader('Content-Type', 'application/json');
     res.status(204).json({patch: true});
@@ -40,7 +40,7 @@ module.exports = {
   /**
    * DELETE /api/<path>/<resourceId>
    */
-  async delete (req, res, id) {
+  delete (req, res, id) {
     res.setHeader('X-Request-ID', id);
     res.setHeader('Content-Type', 'application/json');
     res.status(410).json({delete: true});
@@ -49,7 +49,7 @@ module.exports = {
   /**
    * POST /api/<path>/<resourceId>
    */
-  async post (req, res, id) {
+  post (req, res, id) {
     res.setHeader('X-Request-ID', id);
     res.setHeader('Content-Type', 'application/json');
     res.status(200).json({post: true});

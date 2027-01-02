@@ -17,4 +17,4 @@ class RouterError extends Error {
   }
 }
 
-module.exports = {RouterError, RouterError};
+module.exports = {RouterError};

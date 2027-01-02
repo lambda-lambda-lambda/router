@@ -1,17 +1,17 @@
 'use strict';
 
-const app   = require(`${PACKAGE_ROOT}/test/e2e/async/handler/app`);
+const app   = require(`${PACKAGE_ROOT}/test/e2e/handler/app`);
 const event = require(`${PACKAGE_ROOT}/test/event.json`);
 const chai  = require('chai');
 
 const expect = chai.expect;
 
-describe('Route handler (async)', function() {
+describe('Route handler', function() {
   describe('Route /api/', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/';
 
@@ -42,7 +42,7 @@ describe('Route handler (async)', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/foo';
 
@@ -73,7 +73,7 @@ describe('Route handler (async)', function() {
     describe('PUT', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PUT';
         event.Records[0].cf.request.uri    = '/api/foo';
 
@@ -104,7 +104,7 @@ describe('Route handler (async)', function() {
     describe('PATCH', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PATCH';
         event.Records[0].cf.request.uri    = '/api/foo';
 
@@ -135,7 +135,7 @@ describe('Route handler (async)', function() {
     describe('DELETE', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'DELETE';
         event.Records[0].cf.request.uri    = '/api/foo';
 
@@ -166,7 +166,7 @@ describe('Route handler (async)', function() {
     describe('POST', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'POST';
         event.Records[0].cf.request.uri    = '/api/foo';
 
@@ -197,7 +197,7 @@ describe('Route handler (async)', function() {
     describe('CONNECT (middleware)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'CONNECT';
         event.Records[0].cf.request.uri    = '/api/foo';
 
@@ -228,7 +228,7 @@ describe('Route handler (async)', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/foo/unknown';
 
@@ -259,7 +259,7 @@ describe('Route handler (async)', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/foo/bar';
 
@@ -290,7 +290,7 @@ describe('Route handler (async)', function() {
     describe('PUT', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PUT';
         event.Records[0].cf.request.uri    = '/api/foo/bar';
 
@@ -321,7 +321,7 @@ describe('Route handler (async)', function() {
     describe('PATCH', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PATCH';
         event.Records[0].cf.request.uri    = '/api/foo/bar';
 
@@ -352,7 +352,7 @@ describe('Route handler (async)', function() {
     describe('DELETE', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'DELETE';
         event.Records[0].cf.request.uri    = '/api/foo/bar';
 
@@ -383,7 +383,7 @@ describe('Route handler (async)', function() {
     describe('POST', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'POST';
         event.Records[0].cf.request.uri    = '/api/foo/bar';
 
@@ -414,7 +414,7 @@ describe('Route handler (async)', function() {
     describe('CONNECT (middleware)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'CONNECT';
         event.Records[0].cf.request.uri    = '/api/foo/bar';
 
@@ -445,7 +445,7 @@ describe('Route handler (async)', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/foo/bar/unknown';
 
@@ -476,7 +476,7 @@ describe('Route handler (async)', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz';
 
@@ -507,7 +507,7 @@ describe('Route handler (async)', function() {
     describe('PUT', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PUT';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz';
 
@@ -538,7 +538,7 @@ describe('Route handler (async)', function() {
     describe('PATCH', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PATCH';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz';
 
@@ -569,7 +569,7 @@ describe('Route handler (async)', function() {
     describe('DELETE', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'DELETE';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz';
 
@@ -600,7 +600,7 @@ describe('Route handler (async)', function() {
     describe('POST', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'POST';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz';
 
@@ -631,7 +631,7 @@ describe('Route handler (async)', function() {
     describe('CONNECT (middleware)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'CONNECT';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz';
 
@@ -662,7 +662,7 @@ describe('Route handler (async)', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz/unknown';
 
@@ -693,7 +693,7 @@ describe('Route handler (async)', function() {
     describe('GET', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/unknown';
 

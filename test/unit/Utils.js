@@ -74,49 +74,43 @@ describe('Utils module', function() {
     });
 
     describe('isValidFunc', function() {
-      const result1 = Utils.isValidFunc(function(req, res, next) {});
-      const result2 = Utils.isValidFunc(function(req, res) {});
-      const result3 = Utils.isValidFunc(function(req) {});
-      const result4 = Utils.isValidFunc(function() {});
-
-      it('should return value', function() {
-        expect(result1).to.be.true;
-        expect(result2).to.be.true;
-        expect(result3).to.be.true;
-        expect(result4).to.be.false;
-      });
-    });
-
-    describe('isValidRoute', function() {
-      const result1 = Utils.isValidRoute('/foo/bar/biz', '/foo/bar/biz', function(req, res, next) {});
-      const result2 = Utils.isValidRoute('/foo/bar', '/foo', function(req, res, next) {});
-      const result3 = Utils.isValidRoute('/foo', '/foo/bar', function(req, res, next) {});
-      const result4 = Utils.isValidRoute('/', '/foo', function(req, res, next) {});
+      const result1 = Utils.isValidFunc(function(req, res) {});
+      const result2 = Utils.isValidFunc(function(req) {});
+      const result3 = Utils.isValidFunc(function() {});
 
       it('should return value', function() {
         expect(result1).to.be.true;
         expect(result2).to.be.true;
         expect(result3).to.be.false;
-        expect(result4).to.be.false;
+      });
+    });
+
+    describe('isValidRoute', function() {
+      const result1 = Utils.isValidRoute('/foo/bar', '/foo', function(req, res) {});
+      const result2 = Utils.isValidRoute('/foo', '/foo/bar', function(req, res) {});
+      const result3 = Utils.isValidRoute('/', '/foo', function(req, res) {});
+
+      it('should return value', function() {
+        expect(result1).to.be.true;
+        expect(result2).to.be.false;
+        expect(result3).to.be.false;
       });
     });
 
     describe('getResourceId', function() {
-      const result1 = Utils.getResourceId('/foo/bar/abc123', '/foo/bar/biz', function(req, res, next) {});
-      const result2 = Utils.getResourceId('/foo/bar/abc123', '/foo/bar', function(req, res, next) {});
-      const result3 = Utils.getResourceId('/foo/abc123', '/foo/bar', function(req, res, next) {});
-      const result4 = Utils.getResourceId('/foo/abc123', '/foo', function(req, res, next) {});
+      const result1 = Utils.getResourceId('/foo/bar/abc123', '/foo/bar', function(req, res) {});
+      const result2 = Utils.getResourceId('/foo/abc123', '/foo/bar', function(req, res) {});
+      const result3 = Utils.getResourceId('/foo/abc123', '/foo', function(req, res) {});
 
       it('should return value', function() {
-        expect(result1).to.be.undefined;
-        expect(result2).to.equal('abc123');
-        expect(result3).to.be.undefined;
-        expect(result4).to.equal('abc123');
+        expect(result1).to.equal('abc123');
+        expect(result2).to.be.undefined;
+        expect(result3).to.equal('abc123');
       });
     });
 
     describe('setFuncName', function() {
-      const func = function(req, res, next) {};
+      const func = function(req, res) {};
 
       Utils.setFuncName(func, 'foo');
 

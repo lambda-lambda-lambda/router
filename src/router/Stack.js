@@ -10,11 +10,12 @@
 'use strict';
 
 // Local modules.
-const {RouterError} = require('./Error');
+const {RouterError, RuntimeError} = require('./Error');
 const {
   isAsyncFunc,
   isValidFunc,
-  promiseEvents
+  promiseEvents,
+  setFuncName
 } = require('./Utils');
 
 /**
@@ -45,11 +46,9 @@ class RouterStack {
    *   Route/middleware function.
    *
    * @example
-   * const func1 = function(req, res, next) {
+   * const func1 = async function(req, res) {
    *   if (req.method() === 'POST') {
    *     res.status(405).send();
-   *   } else {
-   *     next();
    *   }
    * };
    *
@@ -58,7 +57,7 @@ class RouterStack {
    *
    *   ..
    *
-   * const func2 = function(req, res) {
+   * const func2 = async function(req, res) {
    *   res.setHeader('Content-Type', 'text/html');
    *   res.status(200).send('Hello World');
    * };
@@ -104,7 +103,6 @@ class RouterStack {
    * @return {Promise|undefined}
    *
    * @example
-   * stack.exec(req, res);
    *
    * // updated instance
    * res.data();
@@ -117,44 +115,36 @@ class RouterStack {
   exec(req, res) {
     const funcs = [].concat(this.middleware, this.routes, this.resources, [this.fallback]);
 
-    let lastItem = true;
-    let nextItem = true;
     let promises = [];
 
     funcs.forEach((func, index) => {
-      if (nextItem) {
-        lastItem = index++ === funcs.length;
-        nextItem = false;
+      promises.push(() => {
 
-        if (isAsyncFunc(func)) {
-
-          // Asynchronous handling.
-          promises.push(() => {
-            return func(req, res, function() {
-              throw new RouterError('Middleware next() is unsupported in async');
-            });
-          });
-
-          nextItem = !lastItem;
-
-        } else if (isValidFunc(func)) {
-
-          // Synchronous handling.
-          func(req, res, () => nextItem = !lastItem);
+        // Skip if sent response.
+        if (res.complete()) {
+          return Promise.reject();
         }
-      }
+
+        // Asynchronous handling.
+        if (isAsyncFunc(func)) {
+          return func(req, res);
+        }
+
+        // Synchronous handling.
+        func(req, res);
+
+        return Promise.resolve();
+      });
     });
 
-    if (promises.length) {
-      return promiseEvents(promises)
-        .catch(err => {
-          if (err instanceof RouterError) {
-            throw err;
-          } else if (err) {
-            console.info(err);
-          }
-        });
-    }
+    return promiseEvents(promises)
+      .catch(err => {
+        if (err instanceof RouterError) {
+          throw err;
+        } else if (err) {
+          console.info(err);
+        }
+      });
   }
 };
 

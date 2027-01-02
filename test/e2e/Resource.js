@@ -1,12 +1,12 @@
 'use strict';
 
-const app   = require(`${PACKAGE_ROOT}/test/e2e/async/handler/app`);
+const app   = require(`${PACKAGE_ROOT}/test/e2e/handler/app`);
 const event = require(`${PACKAGE_ROOT}/test/event.json`);
 const chai  = require('chai');
 
 const expect = chai.expect;
 
-describe('Resource handler (async)', function() {
+describe('Resource handler', function() {
   describe('Resource /api/foo/bar/baz/qux', function() {
     const resourceId1 = 'uuid-123456_AbC';
     const resourceId2 = 'uuid-987654_Zyx';
@@ -14,7 +14,7 @@ describe('Resource handler (async)', function() {
     describe('GET (missing resource)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz/qux';
 
@@ -45,7 +45,7 @@ describe('Resource handler (async)', function() {
     describe('GET (resource 1)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId1}`;
 
@@ -81,7 +81,7 @@ describe('Resource handler (async)', function() {
     describe('GET (resource 2)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'GET';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId2}`;
 
@@ -117,7 +117,7 @@ describe('Resource handler (async)', function() {
     describe('PUT (missing resource)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PUT';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz/qux';
 
@@ -148,7 +148,7 @@ describe('Resource handler (async)', function() {
     describe('PUT (resource 1)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PUT';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId1}`;
 
@@ -184,7 +184,7 @@ describe('Resource handler (async)', function() {
     describe('PUT (resource 2)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PUT';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId2}`;
 
@@ -220,7 +220,7 @@ describe('Resource handler (async)', function() {
     describe('PATCH (missing resource)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PATCH';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz/qux';
 
@@ -251,7 +251,7 @@ describe('Resource handler (async)', function() {
     describe('PATCH (resource 1)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PATCH';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId1}`;
 
@@ -287,7 +287,7 @@ describe('Resource handler (async)', function() {
     describe('PATCH (resource 2)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'PATCH';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId2}`;
 
@@ -323,7 +323,7 @@ describe('Resource handler (async)', function() {
     describe('DELETE (missing resource)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'DELETE';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz/qux';
 
@@ -354,7 +354,7 @@ describe('Resource handler (async)', function() {
     describe('DELETE (resource)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'DELETE';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId1}`;
 
@@ -390,7 +390,7 @@ describe('Resource handler (async)', function() {
     describe('POST (missing resource)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'POST';
         event.Records[0].cf.request.uri    = '/api/foo/bar/baz/qux';
 
@@ -421,7 +421,7 @@ describe('Resource handler (async)', function() {
     describe('POST (resource 1)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'POST';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId1}`;
 
@@ -457,7 +457,7 @@ describe('Resource handler (async)', function() {
     describe('POST (resource 2)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'POST';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId2}`;
 
@@ -493,7 +493,7 @@ describe('Resource handler (async)', function() {
     describe('CONNECT (middleware)', function() {
       let result;
 
-      before(async function() {
+      beforeEach(async function() {
         event.Records[0].cf.request.method = 'CONNECT';
         event.Records[0].cf.request.uri    = `/api/foo/bar/baz/qux/${resourceId1}`;
 

@@ -139,6 +139,22 @@ class RouterResponse {
       }
     };
   }
+
+  /**
+   * Return true, if response is sent.
+   *
+   * @return {Boolean}
+   *
+   * @example
+   * res.status(200).send(value);
+   *   ..
+   *
+   * res.complete();
+   * // true
+   */
+  complete() {
+    return this.data().status !== null;
+  }
 };
 
 module.exports = RouterResponse;

@@ -1,47 +1,51 @@
 'use strict';
 
+// Load modules.
+const contentNegotiation = require(`${PACKAGE_ROOT}/test/e2e/handler/middleware/ContentNegotiation`);
+
 /**
  * @export {Object}
  */
 module.exports = {
+  middleware: contentNegotiation, // test single value
 
   /**
    * GET /api/<path>
    */
-  async index (req, res) {
+  index (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(200).send('foo/bar:index');
+    res.status(200).send('foo:index');
   },
 
   /**
    * PUT /api/<path>
    */
-  async create (req, res) {
+  create (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(201).send('foo/bar:create');
+    res.status(201).send('foo:create');
   },
 
   /**
    * PATCH /api/<path>
    */
-  async update (req, res) {
+  update (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(204).send('foo/bar:update');;
+    res.status(204).send('foo:update');
   },
 
   /**
    * DELETE /api/<path>
    */
-  async delete (req, res) {
+  delete (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(410).send('foo/bar:delete');
+    res.status(410).send('foo:delete');
   },
 
   /**
    * POST /api/<path>
    */
-  async submit (req, res) {
+  submit (req, res) {
     res.setHeader('Content-Type', 'text/html');
-    res.status(200).send('foo/bar:submit');
+    res.status(200).send('foo:submit');
   }
 };

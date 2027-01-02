@@ -20,128 +20,224 @@ describe('Stack module', function() {
   describe('Instance methods', function() {
     describe('add', function() {
       describe('middleware', function() {
-        it('should return value', function() {
-          const stack = new Stack();
-
-          const func = function(req, res, next) {};
+        describe('sync', function() {
+          const func = function(req, res) {};
           const name = 'middleware';
 
           Utils.setFuncName(func, name);
 
+          const stack = new Stack();
           stack.add(func);
 
           const result = stack.middleware;
 
-          expect(result[0]).to.be.an('function');
-          expect(result[0].name).to.equal(name);
+          it('should return value', function() {
+            expect(result[0]).to.be.an('function');
+            expect(result[0].name).to.equal(name);
+          });
+
+          it('should not return value', function() {
+            stack.add({func: 'invalid'});
+
+            expect(result[1]).to.be.undefined;
+          });
         });
 
-        it('should not return value', function() {
-          const stack = new Stack();
+        describe('async', function() {
+          const func = async function(req, res) {
+            await true;
+          };
 
-          stack.add({func: 'invalid'});
+          const name = 'middleware';
+
+          Utils.setFuncName(func, name);
+
+          const stack = new Stack();
+          stack.add(func);
 
           const result = stack.middleware;
 
-          expect(result[0]).to.be.undefined;
+          it('should return value', function() {
+            expect(result[0]).to.be.an('function');
+            expect(result[0].name).to.equal(name);
+          });
+
+          it('should not return value', function() {
+            stack.add({func: 'invalid'});
+
+            expect(result[1]).to.be.undefined;
+          });
+
+          it('should resolve Promise', function() {
+            return expect(result[0]()).to.be.fulfilled;
+          });
         });
       });
 
       describe('routes', function() {
-        const stack = new Stack();
+        describe('sync', function() {
+          const func = function(req, res) {};
+          const name = 'route:index';
 
-        const func = function(req, res, next) {};
-        const name = 'route:index';
+          Utils.setFuncName(func, name);
 
-        Utils.setFuncName(func, name);
+          const stack = new Stack();
+          stack.add(func);
 
-        stack.add(func);
+          const result = stack.routes;
 
-        const result = stack.routes;
+          it('should return value', function() {
+            expect(result[0]).to.be.an('function');
+            expect(result[0].name).to.equal(name);
+          });
+        });
 
-        it('should return value', function() {
-          expect(result[0]).to.be.an('function');
-          expect(result[0].name).to.equal(name);
+        describe('async', function() {
+          const func = async function(req, res) {
+            await true;
+          };
+
+          const name = 'route:index';
+
+          Utils.setFuncName(func, name);
+
+          const stack = new Stack();
+          stack.add(func);
+
+          const result = stack.routes;
+
+          it('should return value', function() {
+            expect(result[0]).to.be.an('function');
+            expect(result[0].name).to.equal(name);
+          });
+
+          it('should resolve Promise', function() {
+            return expect(result[0]()).to.be.fulfilled;
+          });
         });
       });
 
       describe('resources', function() {
-        const stack = new Stack();
+        describe('sync', function() {
+          const func = function(req, res) {};
+          const name = 'resource:index';
 
-        const func = function(req, res, next) {};
-        const name = 'resource:index';
+          Utils.setFuncName(func, name);
 
-        Utils.setFuncName(func, name);
+          const stack = new Stack();
+          stack.add(func);
 
-        stack.add(func);
+          const result = stack.resources;
 
-        const result = stack.resources;
+          it('should return value', function() {
+            expect(result[0]).to.be.an('function');
+            expect(result[0].name).to.equal(name);
+          });
+        });
 
-        it('should return value', function() {
-          expect(result[0]).to.be.an('function');
-          expect(result[0].name).to.equal(name);
+        describe('async', function() {
+          const func = async function(req, res) {
+            await true;
+          };
+
+          const name = 'resource:index';
+
+          Utils.setFuncName(func, name);
+
+          const stack = new Stack();
+          stack.add(func);
+
+          const result = stack.resources;
+
+          it('should return value', function() {
+            expect(result[0]).to.be.an('function');
+            expect(result[0].name).to.equal(name);
+          });
+
+          it('should resolve Promise', function() {
+            return expect(result[0]()).to.be.fulfilled;
+          });
         });
       });
 
       describe('fallback', function() {
-        const stack = new Stack();
+        describe('sync', function() {
+          const func = function(req, res) {};
+          const name = 'fallback';
 
-        const func = function(req, res, next) {};
-        const name = 'fallback';
+          Utils.setFuncName(func, name);
 
-        Utils.setFuncName(func, name);
+          const stack = new Stack();
+          stack.add(func);
 
-        stack.add(func);
+          const result = stack.fallback;
 
-        const result = stack.fallback;
+          it('should return value', function() {
+            expect(result).to.be.an('function');
+            expect(result.name).to.equal(name);
+          });
+        });
 
-        it('should return value', function() {
-          expect(result).to.be.an('function');
-          expect(result.name).to.equal(name);
+        describe('async', function() {
+          const func = async function(req, res) {
+            await true;
+          };
+
+          const name = 'fallback';
+
+          Utils.setFuncName(func, name);
+
+          const stack = new Stack();
+          stack.add(func);
+
+          const result = stack.fallback;
+
+          it('should return value', function() {
+            expect(result).to.be.an('function');
+            expect(result.name).to.equal(name);
+          });
+
+          it('should resolve Promise', function() {
+            return expect(result()).to.be.fulfilled;
+          });
         });
       });
     });
 
     describe('exec', function() {
-      describe('sync', function() {
+      describe('complete', function() {
         const stack = new Stack();
 
         let count = 0;
 
-        const func1 = function(req, res, next) {
+        const func1 = async function(req, res) {
           res.setHeader('Middleware', true);
-          count++;
-          next();
+          await count++;
         };
 
         Utils.setFuncName(func1, 'middleware');
 
-        const func2 = function(req, res, next) {
+        const func2 = async function(req, res) {
           res.setHeader('Route', true);
-          res.status(200).send('Success');
-          count++;
-          next();
+          await count++;
         };
 
-        Utils.setFuncName(func1, 'route:get');
+        Utils.setFuncName(func2, 'route:get');
 
-        const func3 = function(req, res, next) {
+        const func3 = async function(req, res) {
           res.setHeader('Resource', true);
-          res.status(200).send('Success');
-          count++;
-          next();
+          await count++;
         };
 
-        Utils.setFuncName(func1, 'resource:get');
+        Utils.setFuncName(func3, 'resource:get');
 
-        const func4 = function(req, res, next) {
+        const func4 = async function(req, res) {
           res.setHeader('Fallback', true);
           res.status(200).send('Success');
-          count++;
-          next();
+          await count++;
         };
 
-        Utils.setFuncName(func1, 'fallback');
+        Utils.setFuncName(func4, 'fallback');
 
         stack.middleware = [func1];
         stack.routes     = [func2];
@@ -151,7 +247,7 @@ describe('Stack module', function() {
         const req = new Request(event.Records[0].cf.request, {});
         const res = new Response({});
 
-        stack.exec(req, res);
+        const promise = stack.exec(req, res);
 
         const result = res.data();
 
@@ -173,93 +269,63 @@ describe('Stack module', function() {
         it('should return body', function() {
           expect(result.body).to.equal('Success');
         });
+
+        it('should resolve Promise', function() {
+          return expect(promise).to.be.fulfilled;
+        });
       });
 
-      describe('async', function() {
-        describe('complete', function() {
+      describe('Promise.reject()', function() {
+        describe('with message', function() {
           const stack = new Stack();
 
-          let count = 0;
-
-          const func1 = async function(req, res, next) {
+          const func1 = async function(req, res) {
             res.setHeader('Middleware', true);
-            await count++;
           };
 
           Utils.setFuncName(func1, 'middleware');
 
-          const func2 = async function(req, res, next) {
-            res.setHeader('Route', true);
-            res.status(200).send('Success');
-            await count++;
+          const func2 = async function(req, res) {
+            res.setHeader('Middleware', true);
+
+            return Promise.reject('Output to console');
           };
 
-          Utils.setFuncName(func1, 'route:get');
+          Utils.setFuncName(func2, 'middleware');
 
-          const func3 = async function(req, res, next) {
-            res.setHeader('Resource', true);
-            res.status(200).send('Success');
-            await count++;
-          };
-
-          Utils.setFuncName(func1, 'resource:get');
-
-          const func4 = async function(req, res, next) {
-            res.setHeader('Fallback', true);
-            res.status(200).send('Success');
-            await count++;
-          };
-
-          Utils.setFuncName(func1, 'fallback');
-
-          stack.middleware = [func1];
-          stack.routes     = [func2];
-          stack.resources  = [func3];
-          stack.fallback   = func4;
+          stack.middleware = [func1, func2];
 
           const req = new Request(event.Records[0].cf.request, {});
           const res = new Response({});
 
-          const promise = stack.exec(req, res);
-
-          const result = res.data();
-
-          it('should execute functions', function() {
-            expect(count).to.equal(4);
-          });
-
-          it('should return headers', function() {
-            expect(result.headers.middleware).to.be.an('array');
-            expect(result.headers.route).to.be.an('array');
-            expect(result.headers.resource).to.be.an('array');
-            expect(result.headers.fallback).to.be.an('array');
-          });
-
-          it('should return status', function() {
-            expect(result.status).to.equal(200);
-          });
-
-          it('should return body', function() {
-            expect(result.body).to.equal('Success');
+          before(function() {
+            sinon.stub(console, 'info');
           });
 
           it('should resolve Promise', function() {
+            const promise = stack.exec(req, res);
+
             return expect(promise).to.be.fulfilled;
+          });
+
+          it('should output to console', function() {
+            expect(console.info.calledWith('Output to console')).to.be.true;
           });
         });
 
-        describe('next()', function() {
+        describe('with RouterError', function() {
           const stack = new Stack();
 
-          const func1 = async function(req, res, next) {
+          const func1 = async function(req, res) {
             res.setHeader('Middleware', true);
           };
 
           Utils.setFuncName(func1, 'middleware');
 
-          const func2 = async function(req, res, next) {
+          const func2 = async function(req, res) {
             res.setHeader('Middleware', true);
-            next();
+
+            return Promise.reject(new RouterError('Output to error'));
           };
 
           Utils.setFuncName(func2, 'middleware');
@@ -272,245 +338,104 @@ describe('Stack module', function() {
           it('should throw Error', function() {
             const promise = stack.exec(req, res);
 
-            return expect(promise).to.be.rejectedWith(RouterError, /Middleware next\(\) is unsupported/);
+            return expect(promise).to.be.rejectedWith(RouterError, /Output to error/);
           });
         });
 
-        describe('Promise.reject()', function() {
-          describe('with message', function() {
-            const stack = new Stack();
+        describe('undefined', function() {
+          const stack = new Stack();
 
-            const func1 = async function(req, res, next) {
-              res.setHeader('Middleware', true);
-            };
+          const func1 = async function(req, res) {
+            res.setHeader('Middleware', true);
+          };
 
-            Utils.setFuncName(func1, 'middleware');
+          Utils.setFuncName(func1, 'middleware');
 
-            const func2 = async function(req, res, next) {
-              res.setHeader('Middleware', true);
+          const func2 = async function(req, res) {
+            res.setHeader('Middleware', true);
 
-              return Promise.reject('Output to console');
-            };
+            return Promise.reject();
+          };
 
-            Utils.setFuncName(func2, 'middleware');
+          Utils.setFuncName(func2, 'middleware');
 
-            stack.middleware = [func1, func2];
+          stack.middleware = [func1, func2];
 
-            const req = new Request(event.Records[0].cf.request, {});
-            const res = new Response({});
+          const req = new Request(event.Records[0].cf.request, {});
+          const res = new Response({});
 
-            before(function() {
-              sinon.stub(console, 'info');
-            });
+          it('should ignore exception', function() {
+            const promise = stack.exec(req, res);
 
-            it('should resolve Promise', function() {
-              const promise = stack.exec(req, res);
-
-              return expect(promise).to.be.fulfilled;
-            });
-
-            it('should output to console', function() {
-              expect(console.info.calledWith('Output to console')).to.be.true;
-            });
-          });
-
-          describe('with RouterError', function() {
-            const stack = new Stack();
-
-            const func1 = async function(req, res, next) {
-              res.setHeader('Middleware', true);
-            };
-
-            Utils.setFuncName(func1, 'middleware');
-
-            const func2 = async function(req, res, next) {
-              res.setHeader('Middleware', true);
-
-              return Promise.reject(new RouterError('Output to error'));
-            };
-
-            Utils.setFuncName(func2, 'middleware');
-
-            stack.middleware = [func1, func2];
-
-            const req = new Request(event.Records[0].cf.request, {});
-            const res = new Response({});
-
-            it('should throw Error', function() {
-              const promise = stack.exec(req, res);
-
-              return expect(promise).to.be.rejectedWith(RouterError, /Output to error/);
-            });
-          });
-
-          describe('undefined', function() {
-            const stack = new Stack();
-
-            const func1 = async function(req, res, next) {
-              res.setHeader('Middleware', true);
-            };
-
-            Utils.setFuncName(func1, 'middleware');
-
-            const func2 = async function(req, res, next) {
-              res.setHeader('Middleware', true);
-
-              return Promise.reject();
-            };
-
-            Utils.setFuncName(func2, 'middleware');
-
-            stack.middleware = [func1, func2];
-
-            const req = new Request(event.Records[0].cf.request, {});
-            const res = new Response({});
-
-            it('should ignore exception', function() {
-              const promise = stack.exec(req, res);
-
-              return expect(promise).to.be.fulfilled;
-            });
+            return expect(promise).to.be.fulfilled;
           });
         });
       });
     });
 
     describe('plugin', function() {
-      describe('sync', function() {
-        const stack = new Stack();
+      const stack = new Stack();
 
-        const func1 = function(req, res, next) {
-          const num = 1;
+      const func1 = function(req, res) {
+        const num = 1;
 
-          req.plugin('foo', num);
-          next();
-        };
+        req.plugin('foo', num);
+      };
 
-        Utils.setFuncName(func1, 'middleware');
+      Utils.setFuncName(func1, 'middleware');
 
-        const func2 = function(req, res, next) {
-          const num = req.plugin('foo');
+      const func2 = function(req, res) {
+        const num = req.plugin('foo');
 
-          req.plugin('foo', num + 1);
-          next();
-        };
+        req.plugin('foo', num + 1);
+      };
 
-        Utils.setFuncName(func2, 'middleware');
+      Utils.setFuncName(func2, 'middleware');
 
-        const func3 = function(req, res, next) {
-          const num = req.plugin('foo');
+      const func3 = function(req, res) {
+        const num = req.plugin('foo');
 
-          req.plugin('foo', num + 1);
-          next();
-        };
+        req.plugin('foo', num + 1);
+      };
 
-        Utils.setFuncName(func3, 'route:get');
+      Utils.setFuncName(func3, 'route:get');
 
-        const func4 = function(req, res, next) {
-          const num = req.plugin('foo');
+      const func4 = function(req, res) {
+        const num = req.plugin('foo');
 
-          req.plugin('foo', num + 1);
-          next();
-        };
+        req.plugin('foo', num + 1);
+      };
 
-        Utils.setFuncName(func4, 'resource:get');
+      Utils.setFuncName(func4, 'resource:get');
 
-        const func5 = function(req, res, next) {
-          const num = req.plugin('foo');
+      const func5 = function(req, res) {
+        const num = req.plugin('foo');
 
-          res.status(200).send(num);
-          next();
-        };
+        res.status(200).send(num);
+      };
 
-        stack.middleware = [func1, func2];
-        stack.routes     = [func3];
-        stack.resources  = [func4];
-        stack.fallback   = func5;
+      stack.middleware = [func1, func2];
+      stack.routes     = [func3];
+      stack.resources  = [func4];
+      stack.fallback   = func5;
 
-        const req = new Request(event.Records[0].cf.request, {});
-        const res = new Response({});
+      const req = new Request(event.Records[0].cf.request, {});
+      const res = new Response({});
 
-        stack.exec(req, res);
+      stack.exec(req, res);
 
-        const result = res.data();
+      const result = res.data();
 
-        it('should not return headers', function() {
-          expect(result.headers).to.be.empty;
-        });
-
-        it('should return status', function() {
-          expect(result.status).to.equal(200);
-        });
-
-        it('should return body', function() {
-          expect(result.body).to.equal('4');
-        });
+      it('should not return headers', function() {
+        expect(result.headers).to.be.empty;
       });
 
-      describe('async', function() {
-        const stack = new Stack();
+      it('should return status', function() {
+        expect(result.status).to.equal(200);
+      });
 
-        const func1 = async function(req, res, next) {
-          const num = 1;
-
-          req.plugin('foo', num);
-        };
-
-        Utils.setFuncName(func1, 'middleware');
-
-        const func2 = async function(req, res, next) {
-          const num = req.plugin('foo');
-
-          req.plugin('foo', num + 1);
-        };
-
-        Utils.setFuncName(func2, 'middleware');
-
-        const func3 = async function(req, res, next) {
-          const num = req.plugin('foo');
-
-          req.plugin('foo', num + 1);
-        };
-
-        Utils.setFuncName(func3, 'route:get');
-
-        const func4 = async function(req, res, next) {
-          const num = req.plugin('foo');
-
-          req.plugin('foo', num + 1);
-        };
-
-        Utils.setFuncName(func4, 'resource:get');
-
-        const func5 = async function(req, res, next) {
-          const num = req.plugin('foo');
-
-          res.status(200).send(num);
-        };
-
-        stack.middleware = [func1, func2];
-        stack.routes     = [func3];
-        stack.resources  = [func4];
-        stack.fallback   = func5;
-
-        const req = new Request(event.Records[0].cf.request, {});
-        const res = new Response({});
-
-        stack.exec(req, res);
-
-        const result = res.data();
-
-        it('should not return headers', function() {
-          expect(result.headers).to.be.empty;
-        });
-
-        it('should return status', function() {
-          expect(result.status).to.equal(200);
-        });
-
-        it('should return body', function() {
-          expect(result.body).to.equal('4');
-        });
+      it('should return body', function() {
+        expect(result.body).to.equal('4');
       });
     });
   });
