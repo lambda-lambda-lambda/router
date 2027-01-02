@@ -91,3 +91,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0) a
 
 - Upgraded outdated NPM packages
 - NPM security updates
+
+## [0.8.11] - 2027-01-02
+
+- Updated node engine to LTS release
+- Upgraded @types/aws-lambda to v8 patch release
+- Upgraded chai to v6 major release
+- Upgraded chai-as-promised to v8 major release
+- Upgraded mocha to v12 major release
+- Upgraded nyc to v18 major release
+- Upgraded sinon to v22 major release
+- Updated Coveralls CI workflow (latest)
