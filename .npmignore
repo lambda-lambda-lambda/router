@@ -1,9 +1,10 @@
 .github
 .nyc_output
 .vscode
+doc
 eslint.config.js
 ISSUE_TEMPLATE.md
 jsdoc.json
 package.*
-doc
+SECURITY.md
 test
